@@ -69,21 +69,11 @@ class _GrainDetailScreenState extends State<GrainDetailScreen> {
         final receipt = _receipt;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(grain.name),
-            actions: [
-              if (!prefs.showDemoBanner)
-                const Padding(
-                  padding: EdgeInsets.only(right: 14),
-                  child: Center(child: DemoHeaderLabel()),
-                ),
-            ],
-          ),
+          appBar: AppBar(title: Text(grain.name)),
           body: Stack(
             children: [
               Column(
                 children: [
-                  if (prefs.showDemoBanner) const DemoNoticeBanner(),
                   Expanded(
                     child: SingleChildScrollView(
                       child: Center(

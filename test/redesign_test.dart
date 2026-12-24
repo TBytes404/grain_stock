@@ -78,27 +78,28 @@ void main() {
   ) async {
     final env = await _pump(tester, saved: _workedState());
 
-    expect(find.text('Demo only, no real money'), findsOneWidget);
+    expect(
+      find.text('Grain prices update about every 5 seconds'),
+      findsNothing,
+    );
+    expect(find.text('Demo'), findsNothing);
     expect(find.byType(SessionSparkline), findsNWidgets(6));
 
     await _tapLabel(tester, 'Settings');
     expect(find.text('Hide balances'), findsOneWidget);
     expect(find.text('Sparklines'), findsOneWidget);
     expect(find.text('Helper text'), findsOneWidget);
-    expect(find.text('Demo banner'), findsOneWidget);
+    expect(find.text('Market update banner'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('setting-hide-balances')));
     await tester.tap(find.byKey(const ValueKey('setting-sparklines')));
     await tester.tap(find.byKey(const ValueKey('setting-helper-text')));
-    await tester.tap(find.byKey(const ValueKey('setting-demo-banner')));
     await tester.pumpAndSettle();
 
     expect(env.controller.state.preferences.hideBalances, isTrue);
     expect(env.controller.state.preferences.showSparklines, isFalse);
     expect(env.controller.state.preferences.showHelperText, isFalse);
-    expect(env.controller.state.preferences.showDemoBanner, isFalse);
-    expect(find.text('Demo only, no real money'), findsNothing);
-    expect(find.text('Demo'), findsOneWidget);
+    expect(find.text('Demo'), findsNothing);
 
     await _tapLabel(tester, 'Home');
     expect(find.text('5,760 coins'), findsNothing);
@@ -120,9 +121,11 @@ void main() {
     expect(restarted.controller.state.preferences.hideBalances, isTrue);
     expect(restarted.controller.state.preferences.showSparklines, isFalse);
     expect(restarted.controller.state.preferences.showHelperText, isFalse);
-    expect(restarted.controller.state.preferences.showDemoBanner, isFalse);
-    expect(find.text('Demo only, no real money'), findsNothing);
-    expect(find.text('Demo'), findsOneWidget);
+    expect(
+      find.text('Grain prices update about every 5 seconds'),
+      findsNothing,
+    );
+    expect(find.text('Demo'), findsNothing);
 
     // Reset restores switches too.
     await _tapLabel(tester, 'Settings');
@@ -140,8 +143,11 @@ void main() {
     expect(restarted.controller.state.preferences.hideBalances, isFalse);
     expect(restarted.controller.state.preferences.showSparklines, isTrue);
     expect(restarted.controller.state.preferences.showHelperText, isTrue);
-    expect(restarted.controller.state.preferences.showDemoBanner, isTrue);
-    expect(find.text('Demo only, no real money'), findsOneWidget);
+    expect(
+      find.text('Grain prices update about every 5 seconds'),
+      findsNothing,
+    );
+    expect(find.text('Demo'), findsNothing);
   });
 
   testWidgets('number keypad entry, review and success flow', (tester) async {

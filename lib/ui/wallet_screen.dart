@@ -136,7 +136,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       if (prefs.showHelperText) ...[
                         const SizedBox(height: 4),
                         const Text(
-                          '₹1 of simulated deposit = 1 coin. Demo only, no real money.',
+                          '₹1 of simulated deposit = 1 coin.',
                           style: TextStyle(color: muted, fontSize: 11),
                         ),
                       ],

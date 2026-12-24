@@ -147,21 +147,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   ),
                   const VerticalDivider(width: 1, thickness: 1),
                   Expanded(
-                    child: Column(
-                      children: [
-                        if (prefs.showDemoBanner) const DemoNoticeBanner(),
-                        Expanded(child: content),
-                      ],
-                    ),
+                    child: Column(children: [Expanded(child: content)]),
                   ),
                 ],
               )
-            : Column(
-                children: [
-                  if (prefs.showDemoBanner) const DemoNoticeBanner(),
-                  Expanded(child: content),
-                ],
-              );
+            : Column(children: [Expanded(child: content)]);
 
         return Scaffold(
           appBar: AppBar(
@@ -197,11 +187,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                     ],
                   ),
             actions: [
-              if (!prefs.showDemoBanner)
-                const Padding(
-                  padding: EdgeInsets.only(right: 8),
-                  child: Center(child: DemoHeaderLabel()),
-                ),
               Padding(
                 padding: const EdgeInsets.only(right: 14),
                 child: Center(

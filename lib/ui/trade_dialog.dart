@@ -262,14 +262,6 @@ class _TradeDialogState extends State<TradeDialog> {
                     )
                   else
                     ..._buildReview(state: state, quote: quote, owned: owned),
-                  if (prefs.showDemoBanner) ...[
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Demo only, no real money',
-                      textAlign: .center,
-                      style: TextStyle(color: muted, fontSize: 11),
-                    ),
-                  ],
                 ],
               ),
             ),

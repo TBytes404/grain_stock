@@ -12,6 +12,7 @@ import 'package:grain_stock/domain/wallet.dart';
 import 'package:grain_stock/main.dart';
 import 'package:grain_stock/ui/price_chart.dart';
 import 'package:grain_stock/ui/splash_screen.dart';
+import 'package:grain_stock/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fakes.dart';
@@ -61,6 +62,23 @@ AppState _holdingTwoRiceState() {
     t0,
   ) as Ok<AppState>).value;
   state = _setPrice(state, 'RICE', 130);
+  return state;
+}
+
+AppState _lossExampleState() {
+  var state = startingState(t0);
+  state = (confirmBuy(
+    state,
+    (createBuyQuote(state, 'RICE', 2, t0) as Ok<TradeQuote>).value,
+    t0,
+  ) as Ok<AppState>).value;
+  state = _setPrice(state, 'RICE', 100);
+  final soldAt = t0.add(const Duration(seconds: 6));
+  state = (confirmSell(
+    state,
+    (createSellQuote(state, 'RICE', 1, soldAt) as Ok<TradeQuote>).value,
+    soldAt,
+  ) as Ok<AppState>).value;
   return state;
 }
 
@@ -165,7 +183,11 @@ void main() {
       tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
       'Grain Stock',
     );
-    expect(find.text('Demo only, no real money'), findsOneWidget);
+    expect(
+      find.text('Grain prices update about every 5 seconds'),
+      findsNothing,
+    );
+    expect(find.text('Demo'), findsNothing);
     expect(find.text('5,000 coins'), findsWidgets);
     expect(find.text('Rice'), findsOneWidget);
     expect(find.byKey(const ValueKey('grain-card-RICE')), findsOneWidget);
@@ -204,6 +226,8 @@ void main() {
   ) async {
     await pumpGrainStock(tester);
     await _goTo(tester, 'Wallet');
+    expect(find.text('₹1 of simulated deposit = 1 coin.'), findsOneWidget);
+    expect(find.text('Demo only, no real money'), findsNothing);
     expect(find.text('Maximum 100,000 coins per transaction.'), findsOneWidget);
     expect(find.byKey(const ValueKey('deposit-preview')), findsNothing);
     expect(find.text('No history yet'), findsOneWidget);
@@ -529,6 +553,25 @@ void main() {
     await _goTo(tester, 'Wallet');
     expect(find.text('Sold 2 RICE'), findsOneWidget);
     expect(find.textContaining('Realized +20 coins'), findsOneWidget);
+  });
+
+  testWidgets('buy debits and realized losses are red in activity and wallet', (
+    tester,
+  ) async {
+    await pumpGrainStock(tester, initialSavedState: _lossExampleState());
+
+    for (final section in ['Home', 'Wallet']) {
+      if (section == 'Wallet') await _goTo(tester, 'Wallet');
+
+      final debit = tester.widget<Text>(find.text('-240 coins'));
+      expect(debit.style?.color, loss);
+
+      final saleProceeds = tester.widget<Text>(find.text('+100 coins'));
+      expect(saleProceeds.style?.color, gain);
+
+      final realizedLoss = tester.widget<Text>(find.text('Realized -20 coins'));
+      expect(realizedLoss.style?.color, loss);
+    }
   });
 
   testWidgets('portfolio and history show empty states, P/L and newest first', (

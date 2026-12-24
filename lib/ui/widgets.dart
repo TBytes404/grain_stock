@@ -21,65 +21,6 @@ Color pnlColor(BuildContext context, num value) {
   return muted;
 }
 
-class DemoNoticeBanner extends StatelessWidget {
-  final EdgeInsetsGeometry margin;
-
-  const DemoNoticeBanner({super.key, this.margin = EdgeInsets.zero});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: margin,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      color: surfaceRaised,
-      child: const Row(
-        mainAxisAlignment: .center,
-        children: [
-          Icon(Icons.info_outline, size: 17, color: muted),
-          SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              'Demo only, no real money',
-              style: TextStyle(
-                color: ink,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.1,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class DemoHeaderLabel extends StatelessWidget {
-  const DemoHeaderLabel({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: surfaceRaised,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: hairline),
-      ),
-      child: const Text(
-        'Demo',
-        style: TextStyle(
-          color: muted,
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-        ),
-      ),
-    );
-  }
-}
-
 class MetricCard extends StatelessWidget {
   final String label;
   final String value;
@@ -492,13 +433,12 @@ class HistoryRow extends StatelessWidget {
         '${formatTimestamp(entry.at)} · ${gcText(hideBalances, entry.unitPrice ?? 0)} each · '
             'Total ${gcText(hideBalances, entry.amount)}',
         hideBalances ? '•••• coins' : '-${formatCoinAmount(entry.amount)}',
-        ink,
+        loss,
       ),
       HistoryType.sell => (
         Icons.north_east,
         'Sold ${entry.quantity} ${entry.symbol}',
-        '${formatTimestamp(entry.at)} · ${gcText(hideBalances, entry.unitPrice ?? 0)} each · '
-            'Realized ${signedGcText(hideBalances, entry.realizedPl ?? 0)}',
+        '${formatTimestamp(entry.at)} · ${gcText(hideBalances, entry.unitPrice ?? 0)} each',
         hideBalances ? '•••• coins' : '+${formatCoinAmount(entry.amount)}',
         gain,
       ),
@@ -541,6 +481,17 @@ class HistoryRow extends StatelessWidget {
                       height: 1.35,
                     ),
                   ),
+                  if (entry.type == HistoryType.sell) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      'Realized ${signedGcText(hideBalances, entry.realizedPl ?? 0)}',
+                      style: TextStyle(
+                        color: pnlColor(context, entry.realizedPl ?? 0),
+                        fontSize: 11,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
                 ],
               ],
             ),

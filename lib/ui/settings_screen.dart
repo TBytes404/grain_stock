@@ -123,16 +123,6 @@ class SettingsScreen extends StatelessWidget {
                           (current) => current.copyWith(showHelperText: value),
                         ),
                       ),
-                      const Divider(height: 1),
-                      _SettingSwitch(
-                        key: const ValueKey('setting-demo-banner'),
-                        title: 'Demo banner',
-                        subtitle: 'Show the large demo notice at the top',
-                        value: prefs.showDemoBanner,
-                        onChanged: (value) => controller.updatePreferences(
-                          (current) => current.copyWith(showDemoBanner: value),
-                        ),
-                      ),
                     ],
                   ),
                 ),
